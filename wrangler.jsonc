@@ -1,16 +1,25 @@
 {
+  // Canonical URL: https://comhdáil.busylittlepixels.com
+  // Worker DNS hostname (IDN punycode): xn--comhdil-lwa.busylittlepixels.com
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
   "name": "comhdail",
+  "main": "worker.js",
   "account_id": "12af8a34e16014e92c54cc2270121a72",
   "compatibility_date": "2026-12-12",
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
     "directory": "./docs",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   },
   "routes": [
+    {
+      "pattern": "xn--comhdil-lwa.busylittlepixels.com",
+      "custom_domain": true
+    },
     {
       "pattern": "comhdail.busylittlepixels.com",
       "custom_domain": true

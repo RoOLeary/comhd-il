@@ -61,7 +61,7 @@ export function initMobileNav({ navSelector = '#site-nav' } = {}) {
 
   const brand = document.createElement('div');
   brand.className = 'mobile-nav__brand';
-  brand.innerHTML = 'Comhd<span>áil</span>';
+  brand.innerHTML = 'Comhdh<span>áil</span>';
 
   const list = document.createElement('ol');
   list.className = 'mobile-nav__list';

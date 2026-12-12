@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": ["../../../worker.js"],
+  "sourceRoot": "/Users/ronanoleary/code/comhdhail/.wrangler/tmp/deploy-izKUWV",
+  "sourcesContent": ["const CANONICAL_HOST = 'comhd\u00E1il.busylittlepixels.com';\nconst LEGACY_HOST = 'comhdail.busylittlepixels.com';\n\nexport default {\n  async fetch(request, env) {\n    const url = new URL(request.url);\n\n    if (url.hostname === LEGACY_HOST) {\n      url.hostname = CANONICAL_HOST;\n      return Response.redirect(url.toString(), 301);\n    }\n\n    return env.ASSETS.fetch(request);\n  },\n};"],
+  "mappings": ";AAAA,IAAM,iBAAiB;AACvB,IAAM,cAAc;AAEpB,IAAO,iBAAQ;AAAA,EACb,MAAM,MAAM,SAAS,KAAK;AACxB,UAAM,MAAM,IAAI,IAAI,QAAQ,GAAG;AAE/B,QAAI,IAAI,aAAa,aAAa;AAChC,UAAI,WAAW;AACf,aAAO,SAAS,SAAS,IAAI,SAAS,GAAG,GAAG;AAAA,IAC9C;AAEA,WAAO,IAAI,OAAO,MAAM,OAAO;AAAA,EACjC;AACF;",
+  "names": []
+}
