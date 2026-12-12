@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ga">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Comhdháil: ardán aipeanna comhdhála. Tógáil agus oibriú ardáin ghluaiseacha do imeachtaí beo."
+    />
+    <title>Comhdháil | Ardán aipeanna comhdhála</title>
+    <link rel="alternate" hreflang="en" href="index.html" />
+    <link rel="alternate" hreflang="ga" href="ga.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="cursor-grid.css" />
+    <link rel="stylesheet" href="mobile-nav.css" />
+    <link rel="stylesheet" href="windmill.css" />
+    <style>
+      :root {
+        --ink: #000000;
+        --ink-soft: #262626;
+        --muted: #525252;
+        --surface: #ffffff;
+        --line: #e5e5e5;
+        --accent: #dc2626;
+        --accent-dark: #b91c1c;
+        --accent-light: #fef2f2;
+        --black: #0a0a0a;
+        --max: 1140px;
+        --radius: 20px;
+        --phone-radius: 32px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Outfit', system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        color: var(--ink);
+        background: var(--surface);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img,
+      video {
+        max-width: 100%;
+        display: block;
+      }
+
+      .wrap {
+        width: min(var(--max), calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      .eyebrow {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .section-head {
+        margin-bottom: clamp(2rem, 5vw, 3rem);
+      }
+
+      .section-head h2 {
+        margin: 0.5rem 0 0.75rem;
+        font-size: clamp(1.85rem, 4vw, 2.75rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 44ch;
+        font-size: 1.05rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.35rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.15s, background 0.2s, color 0.2s;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn--primary {
+        background: var(--accent);
+        color: var(--surface);
+      }
+
+      .btn--primary:hover {
+        background: var(--accent-dark);
+      }
+
+      .btn--ghost {
+        background: transparent;
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1.5px var(--ink);
+      }
+
+      .btn--ghost:hover {
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      .btn--on-dark {
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .btn--on-dark:hover {
+        background: #f5f5f5;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--black);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .site-header .logo,
+      .site-header .logo__name {
+        color: var(--surface);
+      }
+
+      .site-header .site-nav a:not(.btn):not(.lang-link) {
+        color: #a3a3a3;
+      }
+
+      .site-header .site-nav a:not(.btn):not(.lang-link):hover {
+        color: var(--surface);
+      }
+
+      .site-header .lang-link {
+        color: #737373 !important;
+      }
+
+      .site-header .lang-link:hover {
+        color: var(--accent) !important;
+      }
+
+      .site-header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 0;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .logo__by {
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #737373;
+      }
+
+      .logo__by span {
+        color: var(--accent);
+      }
+
+      .logo__by:hover {
+        color: #a3a3a3;
+      }
+
+      .logo__by:hover span {
+        color: var(--accent);
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(0.75rem, 2.5vw, 1.5rem);
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .site-nav a:not(.btn) {
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+
+      .site-nav a:not(.btn):hover {
+        color: var(--ink);
+      }
+
+      .lang-link {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted-light, #a3a3a3) !important;
+      }
+
+      .lang-link:hover {
+        color: var(--accent) !important;
+      }
+
+      @media (min-width: 64rem) {
+        .site-nav {
+          display: flex;
+        }
+      }
+
+      .hero {
+        position: relative;
+        padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 8vw, 5rem);
+        background: var(--black);
+        color: var(--surface);
+      }
+
+      .hero .eyebrow {
+        color: #a3a3a3;
+      }
+
+      .hero .btn--ghost {
+        color: var(--surface);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.88);
+      }
+
+      .hero .btn--ghost:hover {
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .hero.cursor-grid .cursor-grid__content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr minmax(260px, 320px);
+          gap: 4rem;
+          align-items: center;
+        }
+
+        .hero-copy {
+          grid-column: 1;
+        }
+
+        .hero-device {
+          grid-column: 2;
+          grid-row: 1 / span 2;
+        }
+
+        .hero-meta {
+          grid-column: 1;
+        }
+      }
+
+      .hero h1 {
+        margin: 0.75rem 0 1rem;
+        font-size: clamp(2.35rem, 5.5vw, 3.75rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        max-width: 18ch;
+      }
+
+      .hero h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+
+      .hero-lead {
+        margin: 0 0 1.75rem;
+        color: #d4d4d4;
+        font-size: 1.12rem;
+        max-width: 38ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem 2rem;
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .hero-meta dt {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-meta dd {
+        margin: 0.2rem 0 0;
+        font-size: 0.85rem;
+        color: #a3a3a3;
+      }
+
+      .hero .device-caption {
+        color: #a3a3a3;
+      }
+
+      @media (max-width: 899px) {
+        .hero {
+          padding: 1.6rem 0 2.1rem;
+        }
+
+        .hero h1 {
+          max-width: none;
+          margin: 0.45rem 0 0.8rem;
+          font-size: clamp(1.7rem, 8vw, 2.35rem);
+          line-height: 1.08;
+        }
+
+        .hero-lead {
+          font-size: 1rem;
+          margin-bottom: 1.1rem;
+          max-width: none;
+        }
+
+        .hero-actions {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+
+        .hero-actions .btn {
+          width: auto;
+          padding: 0.65rem 1.15rem;
+          font-size: 0.9rem;
+        }
+
+        .hero-device .device {
+          width: min(44vw, 168px);
+          padding: 8px;
+        }
+
+        .hero-device .device-caption {
+          font-size: 0.72rem;
+          margin-top: 0.6rem;
+        }
+
+        .hero-meta {
+          margin-top: 0.15rem;
+          padding-top: 1.15rem;
+          gap: 1rem 1.25rem;
+        }
+
+        .hero-meta dt {
+          font-size: 1.15rem;
+        }
+      }
+
+      .hero-device {
+        width: 100%;
+      }
+
+      .device {
+        margin-inline: auto;
+        width: min(100%, 300px);
+        border-radius: var(--phone-radius);
+        padding: 10px;
+        background: var(--ink);
+        box-shadow:
+          0 8px 24px rgba(0, 0, 0, 0.08),
+          0 32px 64px rgba(0, 0, 0, 0.14);
+      }
+
+      .device-notch {
+        width: 36%;
+        height: 5px;
+        margin: 4px auto 10px;
+        border-radius: 99px;
+        background: #333;
+      }
+
+      .device-screen {
+        border-radius: calc(var(--phone-radius) - 8px);
+        overflow: hidden;
+        background: #111;
+        aspect-ratio: 888 / 1920;
+      }
+
+      .device-screen video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .device-caption {
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .band-demo {
+        background: var(--black);
+        color: var(--surface);
+        padding: clamp(3rem, 7vw, 5rem) 0;
+      }
+
+      .demo-layout {
+        display: grid;
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      @media (min-width: 900px) {
+        .demo-layout {
+          grid-template-columns: 1.1fr 0.9fr;
+          gap: 4rem;
+        }
+      }
+
+      .band-demo .section-head p {
+        color: #a3a3a3;
+      }
+
+      .demo-steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: step;
+      }
+
+      .demo-steps li {
+        position: relative;
+        padding: 1.25rem 0 1.25rem 3.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #d4d4d4;
+      }
+
+      .demo-steps li::before {
+        counter-increment: step;
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        top: 1.15rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+      }
+
+      .demo-steps strong {
+        display: block;
+        color: var(--surface);
+        font-size: 1.1rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .demo-video-wide .device {
+        width: 100%;
+        max-width: 320px;
+        margin-inline: auto;
+        box-shadow: none;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .features-section {
+        padding: clamp(3.5rem, 8vw, 6rem) 0;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .feature-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 960px) {
+        .feature-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .feature-card {
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .feature-card:hover {
+        border-color: #d4d4d4;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      }
+
+      .feature-card .num {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        margin-bottom: 0.65rem;
+      }
+
+      .feature-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .feature-card p {
+        margin: 0 0 1rem;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .feature-card .thumb {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+
+      .feature-card .thumb img {
+        width: 100%;
+        aspect-ratio: 888 / 1920;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      .chips-band {
+        padding: clamp(2.5rem, 6vw, 4rem) 0;
+        background: var(--accent-light);
+        border-block: 1px solid #fecaca;
+        text-align: center;
+      }
+
+      .chips-band h2 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .chips-band .sub {
+        color: var(--muted);
+        margin-bottom: 1.75rem;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 0.65rem;
+        max-width: 48rem;
+        margin-inline: auto;
+      }
+
+      .chip {
+        padding: 0.5rem 1rem;
+        background: var(--surface);
+        border: 1px solid #fecaca;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+
+      .pricing-section {
+        padding: clamp(3.5rem, 8vw, 6rem) 0;
+        background: var(--black);
+        color: var(--surface);
+      }
+
+      .pricing-section .section-head p {
+        color: #a3a3a3;
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      @media (min-width: 768px) {
+        .pricing-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .price-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.75rem;
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .price-card--featured {
+        border-color: var(--accent);
+        background: linear-gradient(180deg, rgba(220, 38, 38, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+      }
+
+      .price-card h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .price-card .tier-note {
+        font-size: 0.85rem;
+        color: #a3a3a3;
+        margin-bottom: 1.25rem;
+      }
+
+      .price-amount {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.25rem;
+      }
+
+      .price-amount span {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #a3a3a3;
+      }
+
+      .price-list {
+        list-style: none;
+        margin: 1.25rem 0 1.75rem;
+        padding: 0;
+        flex: 1;
+        font-size: 0.92rem;
+        color: #d4d4d4;
+      }
+
+      .price-list li {
+        padding: 0.4rem 0;
+        padding-left: 1.25rem;
+        position: relative;
+      }
+
+      .price-list li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.75rem;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .price-card .btn {
+        width: 100%;
+      }
+
+      .pricing-foot {
+        margin-top: 2rem;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #a3a3a3;
+      }
+
+      .pricing-foot a {
+        color: var(--surface);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .pricing-foot a:hover {
+        color: #fca5a5;
+      }
+
+      .contact-section {
+        padding: clamp(3.5rem, 8vw, 6rem) 0;
+      }
+
+      .contact-panel {
+        display: grid;
+        gap: 2rem;
+        padding: clamp(2rem, 5vw, 3rem);
+        border-radius: calc(var(--radius) + 4px);
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      @media (min-width: 768px) {
+        .contact-panel {
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          gap: 3rem;
+        }
+      }
+
+      .contact-panel h2 {
+        margin: 0.5rem 0 0.75rem;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .contact-panel p {
+        margin: 0;
+        color: #a3a3a3;
+        max-width: 40ch;
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        min-width: min(100%, 280px);
+      }
+
+      .contact-email {
+        font-size: 1.05rem;
+        font-weight: 600;
+        word-break: break-all;
+      }
+
+      .contact-email a {
+        color: var(--surface);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .contact-email a:hover {
+        color: #fca5a5;
+      }
+
+      .site-footer {
+        padding: 2rem 0 2.5rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .site-footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      .platform-section {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(2.5rem, 6vw, 4rem) 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .platform-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      @media (min-width: 768px) {
+        .platform-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1100px) {
+        .platform-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .platform-card {
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .platform-dots {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        .platform-grid {
+          display: flex;
+          gap: 1rem;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          scroll-padding-inline: 1rem;
+          margin-inline: -1rem;
+          padding: 0.15rem 1rem 0.35rem;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+
+        .platform-grid::-webkit-scrollbar {
+          display: none;
+        }
+
+        .platform-card {
+          flex: 0 0 min(82%, 20.5rem);
+          scroll-snap-align: start;
+          min-height: 12.5rem;
+        }
+
+        .platform-dots {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 0.4rem;
+          margin-top: 1rem;
+        }
+
+        .platform-dots button {
+          width: 0.45rem;
+          height: 0.45rem;
+          padding: 0;
+          border: none;
+          border-radius: 99px;
+          background: #d4d4d4;
+          cursor: pointer;
+          transition: width 0.2s, background 0.2s;
+        }
+
+        .platform-dots button.is-active {
+          width: 1.15rem;
+          background: var(--accent);
+        }
+      }
+
+      .platform-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .platform-card p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .platform-card .eyebrow {
+        margin-bottom: 0.65rem;
+      }
+
+      .demo-label {
+        display: inline-block;
+        margin-bottom: 0.75rem;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #d4d4d4;
+      }
+
+      .site-footer .byline {
+        width: 100%;
+        text-align: center;
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <div class="brand">
+          <a href="ga.html" class="logo">Comhd<span>áil</span></a>
+          <a class="logo__by" href="https://busylittlepixels.com">by busy<span>little</span>pixels</a>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="#platform">Conas a oibríonn sé</a>
+          <a href="#demo">Taispeántas</a>
+          <a href="#features">Gnéithe</a>
+          <a href="#pricing">Praghas</a>
+          <a href="index.html" class="lang-link" hreflang="en">English</a>
+          <a class="btn btn--primary" href="#contact">Teagmháil</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section
+        class="hero"
+        data-cursor-grid
+        data-grid-theme="dark"
+        data-grid-color="#dc2626"
+        data-grid-line-color="#ffffff"
+        data-cell-size="56"
+        data-grid-opacity="0.2"
+        data-fill-opacity="0.32"
+        data-max-opacity="0.95"
+        data-radius="220"
+        data-spotlight="1"
+        data-ambient="0.25"
+        data-edge-fade="0.08"
+      >
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Tógtha agus reáchtáilte</p>
+            <h1>Comhdháil<em>/</em>Imeachtaí</h1>
+            <p class="hero-lead">
+              Imeacht agat? Dearaim, tógaim, agus oibrím ardáin chomhdhála white-label (lena n-áirítear
+              clár, suaitheantas, líonrú, agus ábhar fíor-ama). Déanaim an teicneolaíocht, ionas gur
+              féidir le d’fhoireann díriú ar an imeacht agus ar an eispéireas.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#demo">Féach ar an taispeántas</a>
+              <a class="btn btn--ghost" href="#pricing">Praghas</a>
+            </div>
+          </div>
+          <aside class="hero-device">
+            <div class="device" aria-label="App preview video">
+              <div class="device-notch"></div>
+              <div class="device-screen">
+                <video
+                  src="app-preview.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  poster="screeners/01-home.png"
+                ></video>
+              </div>
+            </div>
+            <p class="device-caption">Taispeántas tagartha (aip shamplach)</p>
+          </aside>
+          <dl class="hero-meta">
+            <div>
+              <dt>Tógáil</dt>
+              <dd>iOS &amp; Android dúchais</dd>
+            </div>
+            <div>
+              <dt>Oibriú</dt>
+              <dd>Eisiúintí, ábhar, tacaíocht ar an lá</dd>
+            </div>
+            <div>
+              <dt>Táirge</dt>
+              <dd>Modúil chomhdhála, do bhranda</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="platform-section" id="platform">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Conas a oibríonn sé</p>
+            <h2>A platform partner, not a one-off build</h2>
+            <p>
+              Comhdháil is the conference product I ship for clients: same core, configured per organiser,
+              festival, or corporate programme.
+            </p>
+          </div>
+          <div class="platform-carousel" data-carousel>
+            <div class="platform-grid" data-carousel-track>
+              <article class="platform-card">
+                <p class="eyebrow">Tógáil</p>
+                <h3>Aipeanna saincheaptha</h3>
+                <p>
+                  Aipeanna white-label le d’aitheantas agus modúil, ó bhunchód cothabhálta, gan giotá ar
+                  teimpléad.
+                </p>
+              </article>
+              <article class="platform-card">
+                <p class="eyebrow">Oibriú</p>
+                <h3>Rith é leat</h3>
+                <p>
+                  Siopaí aipeanna, nuashonruithe, brú ábhar, agus tacaíocht praiticiúil nuair a osclaíonn
+                  doirse.
+                </p>
+              </article>
+              <article class="platform-card">
+                <p class="eyebrow">Fás</p>
+                <h3>Modúil le himeacht ama</h3>
+                <p>
+                  Cas air líonrú, Q&amp;A, media lounge nó seiceáil isteach nuair is gá, imeacht amháin nó
+                  sraith iomlán.
+                </p>
+              </article>
+              <article class="platform-card">
+                <p class="eyebrow">Ró-ualach</p>
+                <h3>Dualgais theicniúla á láimhseáil</h3>
+                <p>
+                  Glacaim leis na siopaí, na heisiúintí, na gléasanna, agus an stack ar lá an imeachta, ionas
+                  gur féidir le d’fhoireann eispéireas inoiriúnaithe a sheachadadh.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band-demo" id="demo">
+        <div class="wrap">
+          <div class="demo-layout">
+            <div>
+              <div class="section-head">
+                <span class="demo-label">Reference demo</span>
+                <p class="eyebrow">Product tour</p>
+                <h2>What a delegate app feels like</h2>
+                <p>
+                  A recorded pass through the reference app: the same surfaces you can brand for any
+                  conference, summit, or multi-day programme.
+                </p>
+              </div>
+              <ol class="demo-steps">
+                <li>
+                  <strong>Discover and plan</strong>
+                  Live ticker, featured sessions, horizontal day schedule, and reminders.
+                </li>
+                <li>
+                  <strong>Connect</strong>
+                  Search the directory, open speaker profiles, send connection requests, and use My Network.
+                </li>
+                <li>
+                  <strong>Participate</strong>
+                  Session Q&amp;A toggles, ask-a-question flows, and media lounge stories.
+                </li>
+                <li>
+                  <strong>Check in</strong>
+                  Full-screen badge QR, on-site scan, and pass at session doors.
+                </li>
+              </ol>
+            </div>
+            <div class="demo-video-wide">
+              <div class="device">
+                <div class="device-notch"></div>
+                <div class="device-screen">
+                  <video src="app-preview.mp4" controls playsinline poster="screeners/01-home.png"></video>
+                </div>
+              </div>
+              <p class="device-caption" style="color: #a3a3a3">Tap to play with sound</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section" id="features">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Product modules</p>
+            <h2>Everything a modern conference app expects</h2>
+            <p>Pick the modules you need; the platform stays consistent across events and clients.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="num">01</div>
+              <h3>Home and live</h3>
+              <p>Personalised greeting, social ticker, explore carousel, and featured sessions.</p>
+              <div class="thumb">
+                <img src="screeners/01-home.png" alt="Home screen" loading="lazy" />
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="num">02</div>
+              <h3>Programme</h3>
+              <p>Day pager, tracks, favourites, timeline schedule, and per-session reminders.</p>
+              <div class="thumb">
+                <img src="screeners/04-sessions.png" alt="Sessions" loading="lazy" />
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="num">03</div>
+              <h3>Directory</h3>
+              <p>Attendees, speakers, companies: search, connect, request meetings, favourites.</p>
+              <div class="thumb">
+                <img src="screeners/03-speaker.png" alt="Speaker profile" loading="lazy" />
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="num">04</div>
+              <h3>Badge pass</h3>
+              <p>QR check-in, expandable full-screen pass, ready for doors and partner lounges.</p>
+              <div class="thumb">
+                <img src="screeners/06-badge.png" alt="Badge pass" loading="lazy" />
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="num">05</div>
+              <h3>News and lounge</h3>
+              <p>Formatted stories, saved panel, stories carousel, and press lounge access.</p>
+              <div class="thumb">
+                <img src="screeners/09-news.png" alt="News" loading="lazy" />
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="num">06</div>
+              <h3>On-site tools</h3>
+              <p>QR scanner, drawer navigation, profile editing, and notification-ready reminders.</p>
+              <div class="thumb">
+                <img src="screeners/08-scan.png" alt="Scan QR" loading="lazy" />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chips-band">
+        <div class="wrap">
+          <h2>Configurable capability set</h2>
+          <p class="sub">Standard conference features, composed per product, not reinvented per gig.</p>
+          <div class="chips">
+            <span class="chip">Q&amp;A</span>
+            <span class="chip">Networking</span>
+            <span class="chip">Meetings</span>
+            <span class="chip">Companies</span>
+            <span class="chip">Media lounge</span>
+            <span class="chip">Live ticker</span>
+            <span class="chip">Stories</span>
+            <span class="chip">Badge QR</span>
+            <span class="chip">Scan</span>
+            <span class="chip">Saved news</span>
+            <span class="chip">Push-ready</span>
+            <span class="chip">White-label UI</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="pricing-section" id="pricing">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow" style="color: #737373">Pricing</p>
+            <h2>Licensing for how you run events</h2>
+            <p>Ballpark tiers for build + operate engagements. Scope and pricing confirmed after a short call.</p>
+          </div>
+          <div class="pricing-grid">
+            <article class="price-card">
+              <h3>Pilot</h3>
+              <p class="tier-note">First event or proof-of-value</p>
+              <p class="price-amount">Quote <span>on request</span></p>
+              <ul class="price-list">
+                <li>Core programme and schedule</li>
+                <li>Badge QR pass</li>
+                <li>Directory (read-only)</li>
+                <li>Your colours and copy</li>
+              </ul>
+              <a class="btn btn--on-dark" href="#contact">Contact for quote</a>
+            </article>
+            <article class="price-card price-card--featured">
+              <h3>Conference</h3>
+              <p class="tier-note">Flagship public conference product</p>
+              <p class="price-amount">Quote <span>on request</span></p>
+              <ul class="price-list">
+                <li>Everything in Pilot</li>
+                <li>Networking and My Network</li>
+                <li>Q&amp;A and ask-a-question</li>
+                <li>News, ticker, media lounge</li>
+                <li>Build + operate through launch</li>
+              </ul>
+              <a class="btn btn--primary" href="#contact">Contact for quote</a>
+            </article>
+            <article class="price-card">
+              <h3>Enterprise</h3>
+              <p class="tier-note">Portfolios, agencies, custom stacks</p>
+              <p class="price-amount">Custom</p>
+              <ul class="price-list">
+                <li>Multi-event / multi-tenant</li>
+                <li>SSO, CRM, registration hooks</li>
+                <li>Custom modules and SLAs</li>
+                <li>Dedicated launch support</li>
+              </ul>
+              <a class="btn btn--on-dark" href="#contact">Contact for quote</a>
+            </article>
+          </div>
+          <p class="pricing-foot">
+            Not sure which tier fits?
+            <a href="#contact">Tell me about your programme →</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="wrap">
+          <div class="contact-panel">
+            <div>
+              <p class="eyebrow" style="color: #737373">Contact</p>
+              <h2>Talk about a conference app</h2>
+              <p>
+                Tell me what you’re running, timelines, and must-have modules. I’ll come back with how I’d
+                build and operate the platform: scope, timeline, and quote.
+              </p>
+            </div>
+            <div class="contact-actions">
+              <p class="contact-email">
+                <a href="mailto:ronan@busylittlepixels.com">ronan@busylittlepixels.com</a>
+              </p>
+              <a class="btn btn--primary" href="mailto:ronan@busylittlepixels.com?subject=Conference%20app%20platform%20enquiry">
+                Email Rónán
+              </a>
+              <a class="btn btn--on-dark" href="#demo">Watch demo again</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="brand">
+          <a href="ga.html" class="logo">Comhd<span>áil</span></a>
+          <a class="logo__by" href="https://busylittlepixels.com">by busy<span>little</span>pixels</a>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#pricing">Praghas</a>
+          <a href="#contact">Teagmháil</a>
+          <a href="index.html">English</a>
+          <a href="https://github.com/RoOLeary/comhd-il">Foinse taispeántais</a>
+        </nav>
+        <p class="byline">Ardán aipeanna comhdhála · <a href="https://busylittlepixels.com">Busy Little Pixels</a></p>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { autoInitCursorGrids } from './cursor-grid.js';
+      import { initMobileNav } from './mobile-nav.js';
+      import { initPlatformCarousel } from './platform-carousel.js';
+      import { initScrollToTop } from './scroll-to-top.js';
+      autoInitCursorGrids();
+      initMobileNav();
+      initPlatformCarousel();
+      initScrollToTop({ label: 'Ar ais go barr' });
+    </script>
+  </body>
+</html>
