@@ -1,6 +1,6 @@
 # comhdháil
 
-Conference companion app (programme, badge QR, live scanner, delegate directory). Split from [app-scaffold](../app-scaffold) so the storefront template and this demo ship as separate projects.
+Conference companion app (programme, badge QR, live scanner, delegate directory). Split from [app-scaffold](../app-scaffold) so the storefront template and this demo ship as separate projects. For a help-centre and chat sibling, see [`../knowledgebase`](../knowledgebase).
 
 ## Run
 

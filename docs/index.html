@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Comhdháil — conference companion for programme, badge pass, networking, and live updates."
+    />
+    <title>Comhdháil | Aip chomhdhála. Bí linn.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #000000;
+        --ink-soft: #262626;
+        --muted: #525252;
+        --muted-light: #a3a3a3;
+        --surface: #ffffff;
+        --line: #e5e5e5;
+        --accent: #dc2626;
+        --accent-dark: #b91c1c;
+        --accent-light: #fef2f2;
+        --black: #0a0a0a;
+        --max: 1120px;
+        --radius: 20px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Outfit', system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        color: var(--ink);
+        background: var(--surface);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .wrap {
+        width: min(var(--max), calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .site-header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.125rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1.25rem;
+        background: var(--ink);
+        color: var(--surface);
+        font-weight: 600;
+        font-size: 0.9rem;
+        border-radius: 999px;
+        transition: background 0.2s, transform 0.15s;
+      }
+
+      .nav-cta:hover {
+        background: var(--ink-soft);
+        transform: translateY(-1px);
+      }
+
+      /* Hero */
+      .hero {
+        padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 6vw, 4rem);
+        text-align: center;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1.25rem;
+      }
+
+      .hero h1 {
+        margin: 0 auto 1.25rem;
+        max-width: 14ch;
+        font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+
+      .hero h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+
+      .hero-lead {
+        margin: 0 auto 2.5rem;
+        max-width: 36ch;
+        font-size: 1.125rem;
+        color: var(--muted);
+      }
+
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem 3rem;
+        margin-bottom: 3rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+
+      .stat-value .accent {
+        color: var(--accent);
+      }
+
+      .stat-label {
+        margin-top: 0.35rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+        max-width: 12rem;
+      }
+
+      /* Phone showcase */
+      .phones {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: clamp(0.5rem, 2vw, 1.25rem);
+        min-height: 420px;
+        padding: 0 0.5rem;
+      }
+
+      .phone {
+        flex: 0 1 220px;
+        max-width: 220px;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow:
+          0 4px 6px rgba(0, 0, 0, 0.04),
+          0 24px 48px rgba(0, 0, 0, 0.12);
+        border: 3px solid var(--ink);
+        background: var(--ink);
+        transition: transform 0.35s ease;
+      }
+
+      .phone img {
+        width: 100%;
+        aspect-ratio: 888 / 1920;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      .phone--center {
+        transform: translateY(-24px) scale(1.06);
+        z-index: 2;
+      }
+
+      .phone--left,
+      .phone--right {
+        opacity: 0.92;
+        transform: scale(0.94);
+      }
+
+      @media (max-width: 640px) {
+        .phones {
+          min-height: 320px;
+        }
+        .phone {
+          max-width: 28vw;
+        }
+        .phone--left,
+        .phone--right {
+          display: none;
+        }
+        .phone--center {
+          transform: none;
+          max-width: 200px;
+        }
+      }
+
+      /* Dark band */
+      .band-dark {
+        background: var(--black);
+        color: var(--surface);
+        padding: clamp(3rem, 8vw, 5rem) 0;
+      }
+
+      .band-dark h2 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+
+      .band-dark .section-intro {
+        color: #a3a3a3;
+        max-width: 42ch;
+        margin-bottom: 3rem;
+        font-size: 1.05rem;
+      }
+
+      /* Features */
+      .features {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .feature {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: center;
+        padding: clamp(2.5rem, 5vw, 4rem) 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      @media (min-width: 900px) {
+        .feature {
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+        }
+        .feature:nth-child(even) .feature-copy {
+          order: 2;
+        }
+        .feature:nth-child(even) .feature-visual {
+          order: 1;
+        }
+      }
+
+      .feature-num {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+      }
+
+      .feature h3 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .feature p {
+        margin: 0;
+        color: #d4d4d4;
+        font-size: 1.05rem;
+        max-width: 38ch;
+      }
+
+      .feature-visual {
+        display: flex;
+        justify-content: center;
+      }
+
+      .feature-visual .phone {
+        max-width: 260px;
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Chips */
+      .chips-section {
+        padding: clamp(3rem, 8vw, 5rem) 0;
+        text-align: center;
+      }
+
+      .chips-section h2 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .chips-section .subtitle {
+        color: var(--muted);
+        margin-bottom: 2rem;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem 0.75rem;
+        max-width: 52rem;
+        margin-inline: auto;
+      }
+
+      .chip {
+        padding: 0.55rem 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        transition: border-color 0.2s, color 0.2s, background 0.2s;
+      }
+
+      .chip:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-light);
+      }
+
+      /* Quote */
+      .quote-block {
+        padding: clamp(3rem, 8vw, 5rem) 0;
+        background: var(--accent-light);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .quote-inner {
+        max-width: 40rem;
+        margin-inline: auto;
+        text-align: center;
+      }
+
+      .quote-mark {
+        font-size: 4rem;
+        line-height: 0.5;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      blockquote {
+        margin: 0 0 1.5rem;
+        font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+
+      .quote-meta {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .quote-meta strong {
+        display: block;
+        color: var(--ink);
+        font-weight: 600;
+        margin-bottom: 0.15rem;
+      }
+
+      /* Footer */
+      .site-footer {
+        padding: 2.5rem 0 3rem;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .site-footer .logo {
+        margin-bottom: 0.75rem;
+        display: inline-block;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Mini nav for features */
+      .feature-nav {
+        display: none;
+      }
+
+      @media (min-width: 900px) {
+        .feature-nav {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+          position: fixed;
+          left: 1.5rem;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 40;
+          font-size: 0.7rem;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--muted-light);
+        }
+        .feature-nav a {
+          padding: 0.25rem 0;
+          transition: color 0.2s;
+        }
+        .feature-nav a:hover {
+          color: var(--accent);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a href="#" class="logo">Comhd<span>áil</span></a>
+        <a class="nav-cta" href="#features">Féach ar na gnéithe</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <p class="hero-eyebrow">Aip chomhdhála · Conference companion</p>
+          <h1>Do phobal. Do pháirteachas. <em>Beo.</em></h1>
+          <p class="hero-lead">
+            Programme, badge pass, networking, agus nuacht ón urlár — gach rud in aon áit amháin, le
+            dearadh soiléir agus dathanna blp27.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-value">3<span class="accent">+</span></div>
+              <div class="stat-label">Laethanta clárúcháin</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">Live</div>
+              <div class="stat-label">Ticker agus nuacht ón imeacht</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">1</div>
+              <div class="stat-label">Cód QR do do chéad isteach</div>
+            </div>
+          </div>
+
+          <div class="phones" aria-hidden="true">
+            <div class="phone phone--left">
+              <img src="screeners/09-news.png" alt="" width="444" height="960" loading="eager" />
+            </div>
+            <div class="phone phone--center">
+              <img src="screeners/01-home.png" alt="Comhdháil home screen" width="444" height="960" loading="eager" />
+            </div>
+            <div class="phone phone--right">
+              <img src="screeners/04-sessions.png" alt="" width="444" height="960" loading="eager" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="feature-nav" aria-label="Gnéithe">
+        <a href="#f-discover">01 Fáil</a>
+        <a href="#f-sessions">02 Clár</a>
+        <a href="#f-network">03 Líonra</a>
+        <a href="#f-badge">04 Báidse</a>
+        <a href="#f-live">05 Beo</a>
+      </nav>
+
+      <section class="band-dark" id="features">
+        <div class="wrap">
+          <h2>Gach rud atá uait ar an urlár.</h2>
+          <p class="section-intro">
+            Ní painéal rialaithe trom é — spás é a théann i ngleic le daoine, seisiúin, agus nuacht
+            an lae.
+          </p>
+
+          <div class="features">
+            <article class="feature" id="f-discover">
+              <div class="feature-copy">
+                <div class="feature-num">01 · Fáil</div>
+                <h3>Fáilte a chur faoi chaoin</h3>
+                <p>
+                  Ticker beo, roghanna scagaire, agus na seisiúin is mó a mheallann — taispeántas
+                  baile a choinníonn tú ceangailte ón nóiméad a osclaíonn tú an aip.
+                </p>
+              </div>
+              <div class="feature-visual">
+                <div class="phone">
+                  <img src="screeners/01-home.png" alt="Home screen with live ticker" loading="lazy" />
+                </div>
+              </div>
+            </article>
+
+            <article class="feature" id="f-sessions">
+              <div class="feature-copy">
+                <div class="feature-num">02 · Clár</div>
+                <h3>Clár agus ceisteanna</h3>
+                <p>
+                  Scrollaigh trí laethanta, scag de réir rian, cuir seisiúin i do chuid roghanna, agus
+                  cas ar “Ask a question” nuair is mian leat páirt a ghlacadh sa Q&amp;A.
+                </p>
+              </div>
+              <div class="feature-visual">
+                <div class="phone">
+                  <img src="screeners/04-sessions.png" alt="Sessions list with day pager" loading="lazy" />
+                </div>
+              </div>
+            </article>
+
+            <article class="feature" id="f-network">
+              <div class="feature-copy">
+                <div class="feature-num">03 · Líonra</div>
+                <h3>Daoine a aimsiú agus nascadh</h3>
+                <p>
+                  Ainmneoirí, cainteoirí, agus comhlachtaí in aon chatalóg. Seol iarratas ceangail,
+                  tabhair cuireadh do chruinniú, agus coinnigh gach rud faoi “Mo Líonra”.
+                </p>
+              </div>
+              <div class="feature-visual">
+                <div class="phone">
+                  <img src="screeners/03-speaker.png" alt="Speaker profile and connect" loading="lazy" />
+                </div>
+              </div>
+            </article>
+
+            <article class="feature" id="f-badge">
+              <div class="feature-copy">
+                <div class="feature-num">04 · Báidse</div>
+                <h3>Do phas digiteach</h3>
+                <p>
+                  QR cód lánscáileáin do dhoirse seisiún, le lounge na meán, agus do pháirtithe.
+                  Tapáil chun é a thaispeáint go lánscáileán ag an tseiceáil isteach.
+                </p>
+              </div>
+              <div class="feature-visual">
+                <div class="phone">
+                  <img src="screeners/06-badge.png" alt="Badge pass with QR code" loading="lazy" />
+                </div>
+              </div>
+            </article>
+
+            <article class="feature" id="f-live">
+              <div class="feature-copy">
+                <div class="feature-num">05 · Beo</div>
+                <h3>Nuacht a shábháil</h3>
+                <p>
+                  Scéalta ón lounge, altanna le formáidiú níos fearr, agus painéal “saved” dóibh siúd
+                  ar mhaith leat filleadh orthu tar éis an lae.
+                </p>
+              </div>
+              <div class="feature-visual">
+                <div class="phone">
+                  <img src="screeners/09-news.png" alt="News with saved stories panel" loading="lazy" />
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chips-section">
+        <div class="wrap">
+          <h2>Do chuid suimeanna. Ar an urlár.</h2>
+          <p class="subtitle">Ní foilseachán é — taithí chomhdhála atá ann.</p>
+          <div class="chips">
+            <span class="chip">Keynotes</span>
+            <span class="chip">Q&amp;A</span>
+            <span class="chip">Networking</span>
+            <span class="chip">Badge pass</span>
+            <span class="chip">Scan QR</span>
+            <span class="chip">Media lounge</span>
+            <span class="chip">Speakers</span>
+            <span class="chip">Companies</span>
+            <span class="chip">Reminders</span>
+            <span class="chip">Schedule</span>
+            <span class="chip">Stories</span>
+            <span class="chip">Live ticker</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote-block">
+        <div class="wrap quote-inner">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>
+            Níor thosaigh muid le haip eile atá ag dul i bhfeidhm ar gach imeacht. Thosaigh muid le
+            spás a thugann ómós don phobal, don chlár, agus don Ghaeilge — fiú nuair a labhraíonn tú
+            Béarla ar an urlár.
+          </blockquote>
+          <p class="quote-meta">
+            <strong>Comhdháil demo</strong>
+            Fork ó app-scaffold · blp27 palette · Expo SDK 58
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="logo">Comhd<span>áil</span></div>
+        <p>Marketing preview · assets in <code>docs/screeners/</code></p>
+        <div class="footer-links">
+          <a href="screeners/">Screener PNGs</a>
+          <a href="../README.md">Repo README</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
