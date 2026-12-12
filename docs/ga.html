@@ -8,11 +8,11 @@
       content="Comhdháil: ardán aipeanna comhdhála. Tógáil agus oibriú ardáin ghluaiseacha do imeachtaí beo."
     />
     <title>Comhdháil</title>
-    <link rel="canonical" href="https://comhdáil.busylittlepixels.com/ga.html" />
+    <link rel="canonical" href="https://comhdháil.busylittlepixels.com/ga.html" />
     <link rel="icon" href="icon.jpg" type="image/jpeg" />
     <link rel="apple-touch-icon" href="icon.jpg" />
-    <link rel="alternate" hreflang="en" href="https://comhdáil.busylittlepixels.com/" />
-    <link rel="alternate" hreflang="ga" href="https://comhdáil.busylittlepixels.com/ga.html" />
+    <link rel="alternate" hreflang="en" href="https://comhdháil.busylittlepixels.com/" />
+    <link rel="alternate" hreflang="ga" href="https://comhdháil.busylittlepixels.com/ga.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -189,14 +189,34 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.2rem;
+        gap: 0.05rem;
       }
 
       .logo {
+        display: inline-block;
         font-weight: 700;
         font-size: 1.15rem;
+        line-height: 1.15;
         letter-spacing: -0.02em;
         text-transform: none;
+        transform-origin: left center;
+        transition: transform 0.3s ease-out;
+      }
+
+      .logo:hover,
+      .logo:focus-visible {
+        transform: scale(1.05);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .logo {
+          transition: none;
+        }
+
+        .logo:hover,
+        .logo:focus-visible {
+          transform: none;
+        }
       }
 
       .logo span {
@@ -204,9 +224,9 @@
       }
 
       .logo__by {
-        font-size: 0.62rem;
+        font-size: 0.56rem;
         font-weight: 600;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
         color: #737373;
       }
@@ -1084,7 +1104,8 @@
       >
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <h1>Imeachtaí beo. Tógtha agus reáchtáilte an <em>bealach ceart</em>.</h1>
+            <p class="eyebrow">Imeachtaí beo. Tógtha agus reáchtáilte mar is ceart.</p>
+            <h1>Comhdhálacha agus imeachtaí.<br />Déanta ar an <em>bealach ceart</em>.</h1>
             <p class="hero-lead">
               Imeacht agat? Dearaim, tógaim, agus oibrím ardáin chomhdhála white-label (lena n-áirítear
               clár, suaitheantas, líonrú, agus ábhar fíor-ama). Déanaim an teicneolaíocht, ionas gur
