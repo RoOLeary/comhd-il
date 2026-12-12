@@ -8,6 +8,8 @@
       content="Comhdháil: conference app platform. I build and operate white-label mobile apps for events: programme, badge, networking, live updates."
     />
     <title>Comhdháil | Conference app platform</title>
+    <link rel="icon" href="icon.jpg" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="icon.jpg" />
     <link rel="alternate" hreflang="ga" href="ga.html" />
     <link rel="alternate" hreflang="en" href="index.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -208,15 +210,31 @@
         color: #737373;
       }
 
-      .logo__by span {
+      .logo__by-a {
         color: var(--accent);
+      }
+
+      .site-header .logo__by-w {
+        color: #ffffff;
+      }
+
+      .site-footer .logo__by-w {
+        color: var(--ink);
       }
 
       .logo__by:hover {
         color: #a3a3a3;
       }
 
-      .logo__by:hover span {
+      .site-header .logo__by:hover .logo__by-w {
+        color: #ffffff;
+      }
+
+      .site-footer .logo__by:hover .logo__by-w {
+        color: var(--ink-soft);
+      }
+
+      .logo__by:hover .logo__by-a {
         color: var(--accent);
       }
 
@@ -287,32 +305,64 @@
 
       @media (min-width: 900px) {
         .hero-grid {
-          grid-template-columns: 1fr minmax(260px, 320px);
-          gap: 4rem;
+          grid-template-columns: minmax(0, 1fr) 300px;
           align-items: center;
+          gap: 2.75rem clamp(2rem, 3.5vw, 3.5rem);
         }
 
         .hero-copy {
-          grid-column: 1;
+          width: 100%;
+          max-width: 40rem;
+        }
+
+        .hero h1 {
+          max-width: 13ch;
+          color: #ffffff;
+          text-shadow: 0 2px 32px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-lead {
+          max-width: 44ch;
+          color: #ededed;
         }
 
         .hero-device {
-          grid-column: 2;
-          grid-row: 1 / span 2;
+          justify-self: center;
+          width: 100%;
+          max-width: 300px;
         }
 
-        .hero-meta {
-          grid-column: 1;
+        .hero-device .device {
+          margin-inline: 0;
+          width: 100%;
+        }
+
+        .hero .device-caption {
+          text-align: center;
+          text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-facts {
+          width: 100%;
+          border-top-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .hero-facts__track {
+          align-items: start;
+        }
+
+        .hero-facts__text {
+          color: #f5f5f5;
         }
       }
 
       .hero h1 {
-        margin: 0.75rem 0 1rem;
+        margin: 0 0 1.25rem;
         font-size: clamp(2.35rem, 5.5vw, 3.75rem);
         font-weight: 700;
         letter-spacing: -0.03em;
         line-height: 1.05;
-        max-width: 18ch;
+        max-width: 16ch;
       }
 
       .hero h1 em {
@@ -333,24 +383,68 @@
         gap: 0.75rem;
       }
 
-      .hero-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5rem 2rem;
-        margin-top: 2.5rem;
-        padding-top: 2rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      .hero-facts {
+        margin: 1.5rem 0 0;
+        padding: 1.35rem 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
       }
 
-      .hero-meta dt {
-        font-size: 1.5rem;
+      .hero-facts__track {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      @media (min-width: 900px) {
+        .hero-facts {
+          margin-top: 1.75rem;
+          padding-top: 1.5rem;
+        }
+
+        .hero-facts__track {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0 1.5rem;
+        }
+
+        .hero-facts__item + .hero-facts__item {
+          border-left: 1px solid rgba(255, 255, 255, 0.12);
+          padding-left: 1.5rem;
+        }
+
+        .hero-facts__text {
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 899px) {
+        .hero-facts {
+          display: none;
+        }
+      }
+
+      .hero-facts__label {
+        margin: 0 0 0.35rem;
+        font-size: 0.68rem;
         font-weight: 700;
-        letter-spacing: -0.02em;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
       }
 
-      .hero-meta dd {
-        margin: 0.2rem 0 0;
-        font-size: 0.85rem;
+      .hero-facts__text {
+        margin: 0;
+        font-size: 0.94rem;
+        font-weight: 500;
+        line-height: 1.45;
+        color: #f5f5f5;
+        max-width: 22ch;
+      }
+
+      .hero-facts__text span {
+        display: block;
+        margin-top: 0.15rem;
+        font-size: 0.84rem;
+        font-weight: 400;
         color: #a3a3a3;
       }
 
@@ -363,10 +457,20 @@
           padding: 1.6rem 0 2.1rem;
         }
 
+        .hero-grid {
+          gap: 1.25rem;
+        }
+
+        .hero-copy {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
         .hero h1 {
           max-width: none;
-          margin: 0.45rem 0 0.8rem;
-          font-size: clamp(1.7rem, 8vw, 2.35rem);
+          margin: 0 0 1rem;
+          font-size: clamp(1.85rem, 8vw, 2.5rem);
           line-height: 1.08;
         }
 
@@ -387,24 +491,21 @@
           font-size: 0.9rem;
         }
 
+        .hero-device {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
         .hero-device .device {
-          width: min(44vw, 168px);
+          width: min(52vw, 200px);
           padding: 8px;
         }
 
         .hero-device .device-caption {
           font-size: 0.72rem;
           margin-top: 0.6rem;
-        }
-
-        .hero-meta {
-          margin-top: 0.15rem;
-          padding-top: 1.15rem;
-          gap: 1rem 1.25rem;
-        }
-
-        .hero-meta dt {
-          font-size: 1.15rem;
+          text-align: center;
         }
       }
 
@@ -628,106 +729,40 @@
         color: var(--surface);
       }
 
-      .pricing-section .section-head p {
-        color: #a3a3a3;
-      }
-
-      .pricing-grid {
+      .pricing-cta {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
+        gap: 2rem;
       }
 
       @media (min-width: 768px) {
-        .pricing-grid {
-          grid-template-columns: repeat(3, 1fr);
+        .pricing-cta {
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          gap: 3rem;
         }
       }
 
-      .price-card {
-        display: flex;
-        flex-direction: column;
-        padding: 1.75rem;
-        border-radius: var(--radius);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(255, 255, 255, 0.03);
+      .pricing-cta .eyebrow {
+        color: #737373;
       }
 
-      .price-card--featured {
-        border-color: var(--accent);
-        background: linear-gradient(180deg, rgba(220, 38, 38, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-      }
-
-      .price-card h3 {
-        margin: 0 0 0.35rem;
-        font-size: 1.15rem;
-        font-weight: 700;
-      }
-
-      .price-card .tier-note {
-        font-size: 0.85rem;
-        color: #a3a3a3;
-        margin-bottom: 1.25rem;
-      }
-
-      .price-amount {
-        font-size: 2rem;
+      .pricing-cta h2 {
+        margin: 0.5rem 0 0.75rem;
+        font-size: clamp(1.85rem, 4vw, 2.75rem);
         font-weight: 700;
         letter-spacing: -0.03em;
-        margin-bottom: 0.25rem;
+        line-height: 1.1;
       }
 
-      .price-amount span {
-        font-size: 0.95rem;
-        font-weight: 500;
+      .pricing-cta p {
+        margin: 0;
         color: #a3a3a3;
+        max-width: 42ch;
+        font-size: 1.05rem;
       }
 
-      .price-list {
-        list-style: none;
-        margin: 1.25rem 0 1.75rem;
-        padding: 0;
-        flex: 1;
-        font-size: 0.92rem;
-        color: #d4d4d4;
-      }
-
-      .price-list li {
-        padding: 0.4rem 0;
-        padding-left: 1.25rem;
-        position: relative;
-      }
-
-      .price-list li::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0.75rem;
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
-      }
-
-      .price-card .btn {
-        width: 100%;
-      }
-
-      .pricing-foot {
-        margin-top: 2rem;
-        text-align: center;
-        font-size: 0.9rem;
-        color: #a3a3a3;
-      }
-
-      .pricing-foot a {
-        color: var(--surface);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-
-      .pricing-foot a:hover {
-        color: #fca5a5;
+      .pricing-cta .btn {
+        white-space: nowrap;
       }
 
       .contact-section {
@@ -809,7 +844,8 @@
         flex-wrap: wrap;
       }
 
-      .footer-links a:hover {
+      .footer-links a:hover,
+      .site-footer .byline a:hover {
         color: var(--accent);
       }
 
@@ -821,6 +857,10 @@
         background: var(--surface);
       }
 
+      .platform-carousel {
+        width: 100%;
+      }
+
       .platform-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -828,6 +868,16 @@
       }
 
       @media (min-width: 768px) {
+        .platform-carousel {
+          padding: clamp(1rem, 2.2vw, 1.35rem);
+          border: 1px solid var(--line);
+          border-radius: calc(var(--radius) + 4px);
+          background: linear-gradient(180deg, #fafafa 0%, var(--surface) 100%);
+          box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.9) inset,
+            0 12px 40px rgba(0, 0, 0, 0.04);
+        }
+
         .platform-grid {
           grid-template-columns: repeat(2, 1fr);
         }
@@ -846,19 +896,26 @@
         background: var(--surface);
       }
 
+      .carousel-dots,
       .platform-dots {
         display: none;
       }
 
       @media (max-width: 767px) {
+        .platform-carousel {
+          width: 100vw;
+          margin-inline: calc(50% - 50vw);
+          padding-inline: max(1rem, calc(50vw - min(var(--max), 100% - 2rem) / 2));
+        }
+
         .platform-grid {
           display: flex;
           gap: 1rem;
           overflow-x: auto;
           scroll-snap-type: x mandatory;
-          scroll-padding-inline: 1rem;
-          margin-inline: -1rem;
-          padding: 0.15rem 1rem 0.35rem;
+          scroll-padding-inline: 0;
+          margin-inline: 0;
+          padding: 0.15rem 0 0.35rem;
           -webkit-overflow-scrolling: touch;
           scrollbar-width: none;
         }
@@ -873,7 +930,7 @@
           min-height: 12.5rem;
         }
 
-        .platform-dots {
+        .platform-section .carousel-dots {
           display: flex;
           justify-content: center;
           align-items: center;
@@ -881,7 +938,7 @@
           margin-top: 1rem;
         }
 
-        .platform-dots button {
+        .platform-section .carousel-dots button {
           width: 0.45rem;
           height: 0.45rem;
           padding: 0;
@@ -892,7 +949,7 @@
           transition: width 0.2s, background 0.2s;
         }
 
-        .platform-dots button.is-active {
+        .platform-section .carousel-dots button.is-active {
           width: 1.15rem;
           background: var(--accent);
         }
@@ -912,6 +969,60 @@
 
       .platform-card .eyebrow {
         margin-bottom: 0.65rem;
+      }
+
+      .about-section {
+        padding: clamp(3rem, 7vw, 5.5rem) 0;
+        background: var(--black);
+        color: var(--surface);
+      }
+
+      .about-section .section-head p {
+        color: #a3a3a3;
+      }
+
+      .about-section .eyebrow {
+        color: var(--accent);
+      }
+
+      .about-wordmark span {
+        color: var(--accent);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      @media (min-width: 768px) {
+        .about-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .about-card {
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .about-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .about-card p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: #d4d4d4;
+      }
+
+      .about-card .eyebrow {
+        margin-bottom: 0.65rem;
+        color: var(--accent);
       }
 
       .demo-label {
@@ -940,10 +1051,11 @@
       <div class="wrap site-header__inner">
         <div class="brand">
           <a href="index.html" class="logo">Comhd<span>áil</span></a>
-          <a class="logo__by" href="https://busylittlepixels.com">by busy<span>little</span>pixels</a>
+          <a class="logo__by" href="https://busylittlepixels.com">by <span class="logo__by-w">busy</span><span class="logo__by-a">little</span><span class="logo__by-w">pixels</span></a>
         </div>
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="#platform">How it works</a>
+          <a href="#about">About</a>
           <a href="#demo">Demo</a>
           <a href="#features">Features</a>
           <a href="#pricing">Pricing</a>
@@ -961,18 +1073,17 @@
         data-grid-color="#dc2626"
         data-grid-line-color="#ffffff"
         data-cell-size="56"
-        data-grid-opacity="0.2"
-        data-fill-opacity="0.32"
-        data-max-opacity="0.95"
+        data-grid-opacity="0.12"
+        data-fill-opacity="0.24"
+        data-max-opacity="0.78"
         data-radius="220"
         data-spotlight="1"
-        data-ambient="0.25"
+        data-ambient="0.16"
         data-edge-fade="0.08"
       >
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Built and run</p>
-            <h1>Conference<em>/</em>Events</h1>
+            <h1>Live events. Built and run the <em>right way</em>.</h1>
             <p class="hero-lead">
               Have an event? I design, build, and operate white-label conference apps (including
               programme, badges, networking, and real-time content). I handle the tech, so your team
@@ -981,6 +1092,28 @@
             <div class="hero-actions">
               <a class="btn btn--primary" href="#demo">See product demo</a>
               <a class="btn btn--ghost" href="#pricing">Pricing</a>
+            </div>
+            <div class="hero-facts" aria-label="Build, operate, product">
+              <div class="hero-facts__track" data-carousel-track>
+                <div class="hero-facts__item">
+                  <p class="hero-facts__label">Build</p>
+                  <p class="hero-facts__text">
+                    iOS and Android
+                    <span>Expo / React</span>
+                  </p>
+                </div>
+                <div class="hero-facts__item">
+                  <p class="hero-facts__label">Operate</p>
+                  <p class="hero-facts__text">Releases, content, and event-day support</p>
+                </div>
+                <div class="hero-facts__item">
+                  <p class="hero-facts__label">Product</p>
+                  <p class="hero-facts__text">
+                    Modular conference features
+                    <span>Your brand</span>
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
           <aside class="hero-device">
@@ -999,20 +1132,6 @@
             </div>
             <p class="device-caption">Sample app walkthrough (reference build)</p>
           </aside>
-          <dl class="hero-meta">
-            <div>
-              <dt>Build</dt>
-              <dd>Native iOS &amp; Android (Expo / React Native)</dd>
-            </div>
-            <div>
-              <dt>Operate</dt>
-              <dd>Releases, content, and event-day support</dd>
-            </div>
-            <div>
-              <dt>Product</dt>
-              <dd>Modular conference features, your brand</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
@@ -1061,6 +1180,45 @@
                 </p>
               </article>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">About</p>
+            <h2 class="about-wordmark">busy<span>little</span>pixels</h2>
+            <p>
+              Conference and event apps are where I started with mobile. Comhdháil is that experience
+              as a product: build and run, for organisers who need a real app rather than a compromise.
+            </p>
+          </div>
+          <div class="about-grid">
+            <article class="about-card">
+              <p class="eyebrow">TNW</p>
+              <h3>The Next Web</h3>
+              <p>
+                Five years from frontend through engineering manager to CTO across TNW's media, events
+                and product businesses, including in-house mobile apps used around the conference.
+              </p>
+            </article>
+            <article class="about-card">
+              <p class="eyebrow">Web Summit</p>
+              <h3>Event platforms at scale</h3>
+              <p>
+                Led web development for internal tools, custom platforms and frontend delivery around
+                one of the world's largest tech conferences.
+              </p>
+            </article>
+            <article class="about-card">
+              <p class="eyebrow">Cogar</p>
+              <h3>Live product, real users</h3>
+              <p>
+                Founder and sole developer of Cogar, a live social app. Identity, content, releases
+                and the production discipline I now point at conferences and events.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -1193,54 +1351,17 @@
 
       <section class="pricing-section" id="pricing">
         <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow" style="color: #737373">Pricing</p>
-            <h2>Licensing for how you run events</h2>
-            <p>Ballpark tiers for build + operate engagements. Scope and pricing confirmed after a short call.</p>
+          <div class="pricing-cta">
+            <div>
+              <p class="eyebrow">Pricing</p>
+              <h2>Get in touch to discuss your project</h2>
+              <p>
+                Every event is different. Tell me what you're running and I'll come back with
+                scope, timeline, and a quote.
+              </p>
+            </div>
+            <a class="btn btn--primary" href="#contact">Get in touch</a>
           </div>
-          <div class="pricing-grid">
-            <article class="price-card">
-              <h3>Pilot</h3>
-              <p class="tier-note">First event or proof-of-value</p>
-              <p class="price-amount">Quote <span>on request</span></p>
-              <ul class="price-list">
-                <li>Core programme and schedule</li>
-                <li>Badge QR pass</li>
-                <li>Directory (read-only)</li>
-                <li>Your colours and copy</li>
-              </ul>
-              <a class="btn btn--on-dark" href="#contact">Contact for quote</a>
-            </article>
-            <article class="price-card price-card--featured">
-              <h3>Conference</h3>
-              <p class="tier-note">Flagship public conference product</p>
-              <p class="price-amount">Quote <span>on request</span></p>
-              <ul class="price-list">
-                <li>Everything in Pilot</li>
-                <li>Networking and My Network</li>
-                <li>Q&amp;A and ask-a-question</li>
-                <li>News, ticker, media lounge</li>
-                <li>Build + operate through launch</li>
-              </ul>
-              <a class="btn btn--primary" href="#contact">Contact for quote</a>
-            </article>
-            <article class="price-card">
-              <h3>Enterprise</h3>
-              <p class="tier-note">Portfolios, agencies, custom stacks</p>
-              <p class="price-amount">Custom</p>
-              <ul class="price-list">
-                <li>Multi-event / multi-tenant</li>
-                <li>SSO, CRM, registration hooks</li>
-                <li>Custom modules and SLAs</li>
-                <li>Dedicated launch support</li>
-              </ul>
-              <a class="btn btn--on-dark" href="#contact">Contact for quote</a>
-            </article>
-          </div>
-          <p class="pricing-foot">
-            Not sure which tier fits?
-            <a href="#contact">Tell me about your programme →</a>
-          </p>
         </div>
       </section>
 
@@ -1273,7 +1394,7 @@
       <div class="wrap">
         <div class="brand">
           <a href="index.html" class="logo">Comhd<span>áil</span></a>
-          <a class="logo__by" href="https://busylittlepixels.com">by busy<span>little</span>pixels</a>
+          <a class="logo__by" href="https://busylittlepixels.com">by <span class="logo__by-w">busy</span><span class="logo__by-a">little</span><span class="logo__by-w">pixels</span></a>
         </div>
         <nav class="footer-links" aria-label="Footer">
           <a href="#pricing">Pricing</a>
@@ -1281,7 +1402,10 @@
           <a href="ga.html">Gaeilge</a>
           <a href="https://github.com/RoOLeary/comhd-il">Demo source</a>
         </nav>
-        <p class="byline">Conference app platform · built and operated by <a href="https://busylittlepixels.com">Busy Little Pixels</a></p>
+        <p class="byline">
+          © <span data-footer-year></span>
+          <a href="https://busylittlepixels.com">busylittlepixels</a>. Conference app platform.
+        </p>
       </div>
     </footer>
 
@@ -1294,6 +1418,9 @@
       initMobileNav();
       initPlatformCarousel();
       initScrollToTop();
+      document.querySelectorAll('[data-footer-year]').forEach((el) => {
+        el.textContent = String(new Date().getFullYear());
+      });
     </script>
   </body>
 </html>

@@ -42,7 +42,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
-    "marketing": "npx --yes serve docs -l 3456"
+    "marketing": "npx --yes serve docs -l 3456",
+    "deploy": "wrangler deploy"
   },
   "private": true
 }
