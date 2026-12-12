@@ -1,8 +1,9 @@
 {
   "expo": {
-    "name": "comhdháil",
+    "name": "Comhdháil",
     "slug": "northline-summit",
     "version": "1.0.0",
+    "description": "Conference and events, done the right way. Delegate app for programme, digital badge, directory, networking, and live updates.",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "splash": {
